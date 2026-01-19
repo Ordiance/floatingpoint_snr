@@ -4,6 +4,14 @@ from mpmath import mp
 
 
 def rdft_mp(sig: list, prec: int):
+    """
+    Returns unnormalized single-sided complex spectrum including Nyquist-Frequency.
+    
+    :param sig: Signal to evaluate.
+    :type sig: list
+    :param prec: Bit precision, given in Mantissa bits.
+    :type prec: int
+    """
     with mp.workprec(prec):
         n = len(sig)
         N = [i for i in range(n)]
@@ -17,7 +25,7 @@ def rdft_mp(sig: list, prec: int):
                 X_k += sig_mp * mp.expjpi(mp.mpf(-2) * k_i * n_i / n)
             
             out[k_i] = X_k
-        
+
     return out[:n//2+1]
 
 if __name__ =="__main__":
